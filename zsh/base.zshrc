@@ -1,3 +1,5 @@
+NIX="${NIX:-0}"
+
 # Fixes "Insecure completion-dependent directories detected"
 # https://github.com/ohmyzsh/ohmyzsh/issues/6835
 ZSH_DISABLE_COMPFIX=true
@@ -9,6 +11,11 @@ ZSH_DISABLE_COMPFIX=true
 
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
+export ZSH_CUSTOM="$HOME/.oh-my-zsh/custom"
+if [ "$NIX" = 1 ]; then
+	export ZSH="$HOME/.nix-profile/share/oh-my-zsh"
+	zstyle ':omz:update' mode disabled
+fi
 
 ZSH_THEME="aaronharper"
 
@@ -19,13 +26,18 @@ ZSH_THEME="aaronharper"
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(
 	git
-	zsh-autosuggestions
-	zsh-syntax-highlighting
 )
+if [ "$NIX" != 1 ]; then
+	plugins+=(zsh-autosuggestions zsh-syntax-highlighting)
+fi
 
 # If this is the first time this file is run
 if [ ${IS_OH_MY_ZSH_SOURCED:-0} != 1 ]; then
-	source $ZSH/oh-my-zsh.sh
+	source "$ZSH/oh-my-zsh.sh"
+	if [ "$NIX" = 1 ]; then
+		source "$HOME/.nix-profile/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+		source "$HOME/.nix-profile/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+	fi
 fi
 IS_OH_MY_ZSH_SOURCED=1
 
@@ -113,14 +125,6 @@ sync-obsidian () {
 
 
 
-##############
-# Alacritty
-
-# Disable bouncing in dock. https://github.com/alacritty/alacritty/issues/2950#issuecomment-706610878
-printf "\e[?1042l"
-
-
-
 ###############
 # AI
 
@@ -128,6 +132,7 @@ printf "\e[?1042l"
 # Code would trigger a YubiKey prompt immediately after asking the first
 # question of a session.
 alias claude="SSH_AUTH_SOCK= claude"
+
 
 
 ##############
@@ -158,13 +163,6 @@ source ~/.nix-profile/share/fzf/completion.zsh
 
 pathmunge /usr/local/go/bin
 pathmunge $HOME/go/bin
-
-
-
-###############
-# Google Cloud
-
-alias gcp=gcloud
 
 
 
@@ -213,13 +211,6 @@ alias k=kubectl
 # https://krew.sigs.k8s.io/docs/user-guide/setup/install
 pathmunge "${KREW_ROOT:-$HOME/.krew}/bin"
 
-
-
-###############
-# Nix
-
-export DIRENV_LOG_FORMAT=
-eval "$(direnv hook zsh)"
 
 
 ###############
@@ -302,11 +293,6 @@ alias time=/usr/bin/time
 
 # Make watch expand aliases
 alias watch='watch '
-
-
-# The next line updates PATH for the Google Cloud SDK.
-if [ -f "$HOME/Downloads/google-cloud-sdk/path.zsh.inc" ]; then . "$HOME/Downloads/google-cloud-sdk/path.zsh.inc"; fi
-
 
 pathmunge ~/bin
 

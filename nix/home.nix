@@ -17,11 +17,14 @@
     neovim
     ngrok
     nix-direnv
+    oh-my-zsh
     pnpm
     pyenv
     ripgrep
     tmux
     uv
+    zsh-autosuggestions
+    zsh-syntax-highlighting
   ];
 
   programs.home-manager.enable = true;

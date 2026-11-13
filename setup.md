@@ -123,7 +123,13 @@ ln -sn ~/personal/env/nvim ~/.config/nvim
 ln -sn ~/personal/env/tmux/.tmux.conf ~/.tmux.conf
 ln -sn ~/personal/env/vim/.vimrc ~/.vimrc
 ln -sn ~/personal/env/vscode/settings.json ~/Library/Application\ Support/Code/User/settings.json
-ln -sn ~/personal/env/zsh/.zshrc ~/.zshrc
+
+# Zsh: choose one for this laptop.
+# Personal laptop (Nix):
+ln -sfn ~/personal/env/zsh/personal.zshrc ~/.zshrc
+# Work laptop:
+# ln -sfn ~/personal/env/zsh/base.zshrc ~/.zshrc
+
 ln -sn ~/personal/env/direnv/direnvrc ~/.config/direnv/direnvrc
 ln -sn ~/personal/env/direnv/direnv.toml ~/.config/direnv/direnv.toml
 ln -sn ~/personal/env/zsh/aaronharper.zsh-theme ~/.oh-my-zsh/custom/themes/aaronharper.zsh-theme
