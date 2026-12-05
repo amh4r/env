@@ -27,5 +27,11 @@
     zsh-syntax-highlighting
   ];
 
+  home.file.".tmux/nix-plugins.conf".text = with pkgs.tmuxPlugins; ''
+    run-shell "${prefix-highlight.rtp}"
+    run-shell "${resurrect.rtp}"
+    run-shell "${continuum.rtp}"
+  '';
+
   programs.home-manager.enable = true;
 }

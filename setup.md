@@ -27,7 +27,6 @@
 - [Ripgrep](https://github.com/BurntSushi/ripgrep)
 - [Terraform](https://www.terraform.io)
 - [tmux](https://github.com/tmux/tmux)
-- [tpm](https://github.com/tmux-plugins/tpm)
 - [uv](https://docs.astral.sh/uv/getting-started/installation/)
 - [xsv](https://github.com/BurntSushi/xsv)
 
@@ -95,9 +94,7 @@ git clone https://github.com/zsh-users/zsh-syntax-highlighting ${ZSH_CUSTOM:-$HO
 
 **Tmux**
 
-```sh
-git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
-```
+Home Manager installs tmux, Prefix Highlight, Resurrect, and Continuum. After running `home-manager switch` and creating the tmux [config symlink](#configs), start tmux. If tmux is already running, reload with **Ctrl-a**, then **r**. Once your sessions are arranged, press **Ctrl-a**, then **Ctrl-s** to create the first snapshot. Continuum saves every 15 minutes while tmux is attached and restores the latest snapshot when a new server starts.
 
 **VS Code**
 
